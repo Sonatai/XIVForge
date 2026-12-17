@@ -1,0 +1,65 @@
+name: "🔴 Bug"
+description: "Something that used to work is broken now"
+type: Bug
+projects: ["Sonatai/16"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only **🎯 Goal** and **✅ Definition of Done** are required. Everything else is optional.
+        Set Priority, Effort, Energy, Area and Roadmap Area in the sidebar on the right.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: "🎯 Goal"
+      description: "What is broken? What did you expect, and what happens instead?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: dod
+    attributes:
+      label: "✅ Definition of Done"
+      description: "Only what applies to THIS ticket. The general DoD applies automatically: docs/definition-of-done.md"
+      value: |
+        - [ ] Problem can no longer be reproduced
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "📋 Steps"
+      description: "Checklist to tick off."
+      value: |
+        - [ ]
+        - [ ]
+
+  - type: textarea
+    id: context
+    attributes:
+      label: "🧠 Context"
+      description: "Optional. Background, screenshots, error messages."
+
+  - type: textarea
+    id: questions
+    attributes:
+      label: "❓ Open questions"
+      description: "Optional. What is still unclear?"
+
+  - type: textarea
+    id: references
+    attributes:
+      label: "🔗 References"
+      description: "Optional. Other tickets (#12), docs, links."
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "🐞 Reproduction"
+      description: "Optional. How do you trigger the bug?"
+      value: |
+        1.
+        2.
+        3.
