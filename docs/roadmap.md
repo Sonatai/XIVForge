@@ -1,6 +1,6 @@
 # 🧭 XIVForge — Roadmap
 
-> **Draft.** Why the roadmap looks the way it does. The live roadmap — packages, progress, sub-issues — is the GitHub Project "XIVForge Development", tab 🧭 **Roadmap**.
+> Why the roadmap looks the way it does. The live roadmap — packages, progress, sub-issues — is the GitHub Project "XIVForge Development", tab 🧭 **Roadmap**.
 
 **Related:** [Features](./features.md) · [MVP](./mvp.md) · [Workflow](./workflow.md)
 

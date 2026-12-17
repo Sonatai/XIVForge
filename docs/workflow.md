@@ -1,6 +1,6 @@
 # 🗂️ XIVForge — Workflow
 
-> **Draft.** How work is planned and tracked in XIVForge. A reference to look things up in, not a rulebook.
+> How work is planned and tracked in XIVForge. A reference to look things up in, not a rulebook.
 
 **Where:** GitHub Project "XIVForge Development" (Kanban board, no sprints).
 **Related:** [Definition of Done](./definition-of-done.md) · [Roadmap](./roadmap.md) · Git conventions (coming with the git conventions ticket)
@@ -157,7 +157,8 @@ Milestones have **no due dates** on purpose.
 3. **Start:** move to 🔨 In progress, create a branch (naming follows the git conventions).
 4. **Work:** open a pull request that references the ticket (`Closes #<number>`).
 5. **Pause?** → ⏸️ Parked with a park note.
-6. **Finish:** merge → ✅ Done. Set **Actual Effort** if you like.
+6. **Document:** what you found or built goes where the [DoD](./definition-of-done.md#-where-documentation-goes) says — short is fine.
+7. **Finish:** merge → ✅ Done. Set **Actual Effort** if you like.
 
 ---
 

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-> **Draft.** Onboarding for Claude when working in this repository. Keep it short — link to the docs instead of copying them.
+> Onboarding for Claude when working in this repository. Keep it short — link to the docs instead of copying them.
 
 ## 🎯 Project in 3 lines
 
@@ -55,7 +55,7 @@ docs/                project documentation (English)
 ## 🧑‍💻 Code conventions
 
 - **TypeScript strict.** No `any` without a comment explaining why.
-- **Schemas first:** DTOs are Zod schemas in `shared/contracts`; types are inferred from them. In the API they become Nest DTO classes via `nestjs-zod` (`createZodDto`) for validation and Swagger. External data (XIVAPI) is always validated.
+- **Schemas first:** DTOs are Zod schemas in `shared/contracts`; types are inferred from them. In the API they are planned to become Nest DTO classes via `nestjs-zod` (`createZodDto`) for validation and Swagger — *tentative, verified when implementing the API skeleton*. External data (XIVAPI) is always validated.
 - **Domain logic is pure:** code in `shared/domain` has no I/O and no framework imports (no Prisma, Nest, React, HTTP).
 - **Names come from the [glossary](docs/glossary.md)** (e.g. `CraftingTree`, `OpenItem`, `MaterialTotals`).
 - **State:** server state with TanStack Query; UI state with Zustand; API data is never copied into Zustand.
@@ -63,6 +63,7 @@ docs/                project documentation (English)
 - **Tests:** Vitest everywhere; React Testing Library for components; Supertest for API; MSW to mock XIVAPI. New domain logic and every bug fix come with tests.
 - **Components in `packages/ui`:** story + test + keyboard support + comfort settings respected.
 - **Errors:** the API returns the shared error format with error codes; the UI translates codes.
+- **Code docs:** exported functions, components, hooks and services get TSDoc (what and why, params, return, example if not obvious); inline comments explain *why*, not *what*.
 
 ## 🎫 Working with tickets
 
@@ -70,7 +71,7 @@ docs/                project documentation (English)
 - **Branch:** `<issue-nr>/<short-name>`, e.g. `52/crafting-tree-resolver`.
 - **Commits:** Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:` …).
 - **Pull request:** reference the ticket with `Closes #<number>`.
-- **Docs:** update `docs/` when a change affects them.
+- **Docs:** follow the 📝 rows of the [DoD](docs/definition-of-done.md): research → ticket + `docs/research/`; user-facing feature → `docs/user-guide/`; affected docs updated; new terms → glossary.
 - **New architecture or tooling decision:** write an ADR from [`docs/adr/template.md`](docs/adr/template.md).
 - **New tickets:** follow the issue templates — only 🎯 Goal and ✅ Definition of Done are required; sub-issues max. 🐶 M; unknowns become a 🟣 Spike.
 

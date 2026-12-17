@@ -2,7 +2,7 @@
 
 Which tools XIVForge is built with, why, and where to read more. The architecture behind these choices (API as single source of truth, no client-side persistence, ToS constraints) lives in [`overview.md`](./overview.md).
 
-**Status legend:** ✅ in use from the start · 🔜 added when the related feature comes up · 🚫 deliberately not used
+**Status legend:** ✅ in use from the start · 🧪 tentative, verified during implementation · 🔜 added when the related feature comes up · 🚫 deliberately not used
 
 ## At a glance
 
@@ -155,6 +155,7 @@ Planned themes: ☀️ Light and 🌙 Dark (default follows `prefers-color-schem
 | ✅ | Prisma | Database access | Typed queries and migrations. | [prisma.io](https://www.prisma.io/docs) |
 | ✅ | PostgreSQL | Database | Strongly relational data, no licensing cost (see overview). | [postgresql.org](https://www.postgresql.org/docs/) |
 | ✅ | @nestjs/swagger | API docs | Generated OpenAPI docs with a browser UI to try endpoints. | [NestJS OpenAPI](https://docs.nestjs.com/openapi/introduction) |
+| 🧪 | nestjs-zod *(tentative)* | Zod schemas as Nest DTOs | `createZodDto(schema)` turns a Zod contract into a DTO class for request validation and Swagger; `.meta({ description, examples })` shows up in the OpenAPI docs. **To be verified when implementing the API skeleton** — if it doesn't hold up in practice, an alternative is chosen and documented. | [nestjs-zod](https://github.com/BenLorantfy/nestjs-zod) |
 
 ## 📦 Shared (`packages/shared`)
 

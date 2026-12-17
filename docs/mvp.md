@@ -14,6 +14,7 @@ The smallest end-to-end slice that (a) delivers real value against a confirmed p
 
 - Item names in English (code and docs are English too).
 - Pick a target item; recursively resolve the full bill of materials, including intermediate components that must be crafted first (flagged as their own step).
+- Show the **crafting order** (intermediates first, then the item), **switchable between a list view and a tree view**. Details — what each view shows, the default view — are worked out together with the user flow (ticket "MVP: define user flow & scenarios").
 - Report the total quantity needed per material — no inventory diff (see `overview.md`, Data sources / Architecture, for why that's deferred).
 - Minimal API (NestJS + Prisma + PostgreSQL) serving recipe/item data fetched from XIVAPI.
 - Minimal Nx workspace: just the desktop app, the API app and the shared packages this slice needs (`packages/shared`, `packages/ui`) — no `apps/web` and no overlay window yet.

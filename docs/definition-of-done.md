@@ -22,10 +22,27 @@ Criteria marked with an "applies from" milestone only become active once that fo
 | 🎨 | UI/UX | New or changed components in `packages/ui` have a Storybook story and contain no XIVForge domain logic | Storybook setup |
 | 🎨 | UI/UX | The overlay never blocks game input | Overlay phase |
 | 📜 | ToS | No new data source without a ToS check; no memory reading, ever | Always |
-| 📝 | Docs | `overview.md` / `features.md` / `mvp.md` are updated if the change affects them | Always |
+| 📝 | Docs | Research is documented: findings in the ticket; anything with lasting value in `docs/research/<topic>.md` (or a topic doc such as `docs/xivapi.md`), linked from the ticket | Always |
+| 📝 | Docs | New or changed user-facing features have a user guide page in `docs/user-guide/<feature>.md` (what it does, how to use it) | First user-facing feature |
+| 📝 | Docs | Exported functions, components, hooks and services have TSDoc: what and why, parameters, return value, an example if not obvious. Inline comments explain *why*, not *what* | First code |
+| 📝 | Docs | API endpoints and every contract property have a description in Swagger | Backend setup |
+| 📝 | Docs | Affected docs are updated (overview, features, mvp, tech-stack, roadmap, workflow); new decisions → ADR; new terms → glossary | Always |
 | 🔀 | Git | Merged into `main` via pull request; the PR is linked to the ticket | First code |
 
 Background for the 🧠 rows: [`features.md`](./features.md), section Comfort & Focus.
+
+## 📝 Where documentation goes
+
+| What happened | Document it in … |
+|---|---|
+| 🔍 Researched something (spike, how an API works, a library comparison) | The ticket; lasting knowledge in `docs/research/<topic>.md` or a topic doc |
+| ✨ Built or changed a user-facing feature | `docs/user-guide/<feature>.md` |
+| 🧑‍💻 Wrote code | TSDoc in the code |
+| 🔌 Added or changed an endpoint | Swagger descriptions (contract `.meta()`) |
+| 🧭 Made an architecture or tooling decision | A new ADR in `docs/adr/` |
+| 📖 Introduced a new term | `docs/glossary.md` |
+
+**Short is fine.** A few bullet points count as documentation. The goal is that future-you (and Claude) can pick things up without re-researching.
 
 ## Exceptions by ticket type
 

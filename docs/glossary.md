@@ -1,6 +1,6 @@
 # 📖 XIVForge — Glossary
 
-> **Draft.** Short, fixed definitions for terms used in code, docs and tickets. If a term is used, it means exactly this. New term? Add it here.
+> Short, fixed definitions for terms used in code, docs and tickets. If a term is used, it means exactly this. New term? Add it here.
 
 **Language:** XIVForge is English first; more languages come later. Game terms follow the official English client names. This glossary is also the terminology base for later translations.
 
@@ -61,6 +61,7 @@
 |---|---|---|
 | **Crafting tree** | The recursively resolved structure of a target item: its recipe, ingredients, intermediates and their recipes, down to base materials. | `CraftingTree` |
 | **Bill of materials** | Flat list of everything needed for a target item, derived from the crafting tree. | — |
+| **Crafting order** | The sequence in which to craft: intermediates first, so every step only needs what was crafted before; then the target item. Shown as the list view of the crafting tree. | `CraftingOrder` |
 | **Totals** | The summed quantity per base material across the whole crafting tree. No diff against inventory. | `MaterialTotals` |
 | **Target item** | The item the player wants to craft; the root of the crafting tree. | — |
 | **Goal** | Something the player saved to work towards (e.g. a crafting target, a quest to reach). | `Goal` |
