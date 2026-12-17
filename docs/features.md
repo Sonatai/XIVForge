@@ -2,7 +2,7 @@
 
 Full feature list for XIVForge: the prioritized core areas first, then the unprioritized backlog. Each entry notes how much of it can be automatic (static/public data) versus manual (player-specific data) — see `overview.md` for why that split exists and why it runs through almost every feature here.
 
-This is the single place this breakdown lives; `overview.md` only summarizes and links here, `mvp.md` defines what from this list is actually being built first.
+This is the single place this breakdown lives; `overview.md` only summarizes and links here, `mvp.md` defines what from this list is actually being built first, and the order of everything else is set in the roadmap (GitHub Project, tab 🧭 Roadmap; rationale in [`roadmap.md`](./roadmap.md)).
 
 ## Core areas (priority order)
 
@@ -26,6 +26,7 @@ For both the main scenario and side/collection quests.
 | Feature | Description | Automation |
 |---|---|---|
 | Location/NPC database & search | Searchable database of quest givers, NPCs, gathering nodes etc., with an optional interactive map — this is static world data, the same category fan wikis already show. Map graphics themselves are Square Enix assets — common practice in the fan-tool scene, but worth a quick look as a copyright (not ToS) consideration before release. | Automatic |
+| Content unlock finder | For a piece of content (duty, job, area, feature), shows which quest unlocks it and the quest chain leading there. Exact data availability still to verify (spike). | Automatic (static quest data), if the data supports it |
 | "Where am I in the story" | Loose approximation of where the player stands in the main/side scenario, inferred via achievements; the precise answer is player-specific and needs manual correction. | Combination (achievement approximation automatic, correction manual) |
 
 ### 3. Raid/duty preparation
@@ -48,9 +49,53 @@ Starting with duty roulettes and beast tribe dailies; retainer ventures and week
 | Retainer ventures | Tracking venture status per retainer. | Manual (optional automatic timer once a start time is entered) |
 | Weekly raid lockouts | Tracking which savage/ultimate lockouts are used this week. | Manual |
 
+## Cross-cutting areas
+
+These aren't tied to one core area; they connect or support all of them.
+
+### Goals & open items
+
+The data source for the "one overview of everything still open" pain point. Built on the generic, UI-agnostic "open items" resource (see `overview.md`, API design principle).
+
+| Feature | Description | Automation |
+|---|---|---|
+| Save goals | Save a target from any feature as an open item — e.g. a crafting target, a quest to reach, later dailies/weeklies. | Manual (choosing the goal), progress partly automatic |
+| Open items overview | One overview of all open items across features, also as an overlay view. | Combination |
+
+### Comfort & Focus
+
+Support for players who find reading, focus, predictability or decisions hard — e.g. with dyslexia, ADHD or autism. What helps here helps everyone. Two parts: a foundation that is built into the design system and the Definition of Done from the start (expensive to retrofit), and features on top. All comfort settings are stored in the API as a profile, so they apply on desktop, overlay and mobile.
+
+**Foundation (built in from the start)**
+
+| Support | Helps with | Where it lives |
+|---|---|---|
+| Readable font option (e.g. Atkinson Hyperlegible, Lexend); no all-caps or italic body text | 📖 Reading | Design tokens |
+| Adjustable font size, line and letter spacing | 📖 Reading | Design tokens (CSS variables) |
+| Never color alone — always icon, shape or text | 📖 Reading, 🧩 Predictability | Definition of Done |
+| Stable, predictable layouts | 🧩 Predictability | Definition of Done, component library |
+| Reduced motion, no auto-playing animations | 🧩 Sensory | Definition of Done, design tokens |
+| Short, literal language; clear button labels | 📖 Reading, 🧩 Predictability | Definition of Done |
+
+**Features**
+
+| Feature | Description | Helps with | Automation |
+|---|---|---|---|
+| Energy filter | Show only open items that match today's energy level (low / medium / high). | ⚡ Focus & energy | Manual (energy tag), filtering automatic |
+| Focus mode | Show only the single next step instead of the whole list (e.g. "Next: gather 12× Iron Ore"). | ⚡ Focus & energy | Automatic (derived from goals) |
+| Re-entry summary | On opening the app: last goal and the next step ("You stopped here"). | ⚡ Focus & energy | Automatic |
+| Visible small wins | Check-off feedback and a "done today" counter. | ⚡ Focus & energy | Automatic |
+| Fewer options | Filter options by your own criteria and hide the rest — no recommendation. | 🤔 Decisions | Manual criteria, filtering automatic |
+| Compare two at a time | Comparison mode limited to two options. | 🤔 Decisions | Automatic |
+| Park an option | Save an option for later instead of deciding now. | 🤔 Decisions | Manual |
+| Calm mode | Low-stimulus theme: softer contrast peaks, no attention-grabbing badges. | 🧩 Sensory | Setting |
+| Opt-in notifications | Notifications only on request, batched, never alarm-red unless truly urgent. | 🧩 Sensory | Setting |
+| Break reminder | Optional reminder against hyperfocus; off by default. | ⚡ Focus & energy | Setting |
+| Read aloud | Read quest and item texts aloud via the browser's built-in speech output (no external service). | 📖 Reading | Automatic |
+
 ## Backlog (not yet prioritized or detailed)
 
-Ideas gathered during brainstorming, not yet pulled into the roadmap above.
+Ideas gathered during brainstorming, not yet prioritized. Entries marked **→ roadmap** have been pulled into the roadmap as part of the "💡 Quick wins" package.
 
 | Feature | Description | Automation |
 |---|---|---|
@@ -58,12 +103,12 @@ Ideas gathered during brainstorming, not yet pulled into the roadmap above.
 | Event tracker | Overview of in-game events, seasonal events. | Automatic (official announcements) |
 | Patch notes overview | Summary/overview of current patch notes. | Automatic (official patch notes) |
 | Desynthesis / collectible tracker | Tracking desynthesis or collectible turn-ins. | Manual (inventory isn't public) |
-| Achievement & title hunting list | Tracking achievement/title progress and goals. | Automatic (public via Lodestone) |
-| Mount/minion collection checklist | Tracking which mounts/minions are still missing. | Automatic (public via Lodestone) |
+| Achievement & title hunting list **→ roadmap** | Tracking achievement/title progress and goals. | Automatic (public via Lodestone) |
+| Mount/minion collection checklist **→ roadmap** | Tracking which mounts/minions are still missing. | Automatic (public via Lodestone) |
 | Relic weapon progress | Tracking relic weapon questline progress. | Manual |
 | Wondrous Tails helper | Helper for the weekly Wondrous Tails minigame — own numbers/duties entered manually, odds calculated automatically. | Manual input, odds calculation automatic |
 | Hunt-mark tracker | Tracking hunt marks/trains. | Combination (spawn info often community-shared, "done" manual) |
-| Currency cap warnings | Warning before a capped currency overflows. | Manual |
+| Currency cap warnings **→ roadmap** | Warning before a capped currency overflows. | Manual |
 | Housing planner | Full room/layout planning tool. Broader than the Core Area 1 comparison view above. | Manual |
 | Gold Saucer tools | Triple Triad, MGP tracking, Chocobo racing helpers. | Mostly manual; track/card info automatic |
 | Travel / teleport optimization | Suggesting the cheapest/fastest aetheryte route. | Automatic (aetheryte data is static) |

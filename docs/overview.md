@@ -1,10 +1,21 @@
 # XIVForge — Project Overview
 
-XIVForge is a companion app for Final Fantasy XIV that reduces the planning overhead of the game: tracking crafting/gathering goals, daily and weekly tasks, and finding quests, NPCs and locations — all from one place, across desktop, an in-game overlay, and Android.
+XIVForge is a companion app for Final Fantasy XIV that reduces the planning overhead of the game: tracking crafting/gathering goals, daily and weekly tasks, and finding quests, NPCs and locations — all from one place, across desktop, an in-game overlay, and mobile.
 
 Built first for personal use, with a later public release to other players in mind.
 
 This document is the single source of truth for the project — requirements, architecture, feature scope and open questions all live here. It's maintained alongside the code and updated as decisions are made or revisited.
+
+**Related documents**
+
+- 📋 [`features.md`](./features.md): full feature list
+- 🧭 [`roadmap.md`](./roadmap.md): roadmap and prioritization
+- ⚒️ [`mvp.md`](./mvp.md): MVP scope
+- 🧱 [`tech-stack.md`](./tech-stack.md): tools, rationale and docs links
+- 🗂️ [`workflow.md`](./workflow.md): how work is planned and tracked on the board
+- ✅ [`definition-of-done.md`](./definition-of-done.md): general Definition of Done for every ticket
+- 📜 [`adr/`](./adr/README.md): architecture decision records
+- 📖 [`glossary.md`](./glossary.md): game, domain, technical and workflow terms
 
 ## Goals
 
@@ -17,8 +28,8 @@ This document is the single source of truth for the project — requirements, ar
 | Priority | Platform | Notes |
 |---|---|---|
 | 1 | Desktop | Windows and Linux (no macOS) |
-| 2 | In-game overlay | Runs alongside the game window |
-| 3 | Android | Mobile companion |
+| 2 | In-game overlay | Second window of the desktop app, runs alongside the game window |
+| 3 | Mobile | Installable web app (PWA), Android first |
 
 Build order follows this priority. Each platform is built iteratively, feature by feature, starting with Crafting & Gathering on desktop.
 
@@ -47,61 +58,12 @@ This leads to a recurring distinction used throughout the project's feature desi
 
 ## Feature roadmap
 
-### Core areas (priority order)
+- **Feature list:** [`features.md`](./features.md) — core areas, cross-cutting areas (goals & open items, Comfort & Focus) and the backlog.
+- **Roadmap:** the GitHub Project "XIVForge Development", tab 🧭 Roadmap. Every roadmap package is a parent issue, grouped by milestone: **M001 🟦 Now** (foundation & MVP), **M002 🟪 Next** (biggest pain points), **M003 ⬜ Later**.
+- **Prioritization & rationale:** [`roadmap.md`](./roadmap.md).
+- **MVP:** [`mvp.md`](./mvp.md).
 
-1. **Crafting & Gathering** — first feature to be built. The real pain point isn't just "what do I need for recipe X" but the full decision overhead: comparing options before committing to a target, then working out the (often multi-level) material requirement once something is chosen.
-   - **Crafting-tree resolver (MVP core):** for a target item, recursively resolve the full bill of materials, including intermediate components that must themselves be crafted first (flagged as their own step). Reports the **total quantity needed per material** — not a diff against current inventory. Inventory can't be fetched automatically (see ToS constraints above), and requiring manual inventory upkeep would just trade one chore for another, so that comparison is deliberately left out for now; worth reconsidering only if the total-only view turns out not to be enough.
-   - **Armor/weapon & housing comparison (elevated from backlog — confirmed top pain point):** side-by-side display of the relevant values (stats for gear, price/materials for housing items) so options can be compared without manually gathering the numbers first. Deliberately **no recommendation or scoring** — the app lays the data out clearly, the decision stays with the player. Sequenced as the slice right after the crafting-tree resolver, not bundled into it (different data domain). Distinct from the bigger "Character builder / gear planning" and "Housing planner" backlog ideas below, which go further (full build/room planning) — this is just the comparison view.
-   - Gathering routes & spawn timers (node locations — static data). Later slice.
-   - Cross-character/job goal tracking (Lodestone profile as an automatic baseline, manual correction on top). Later slice.
-   - Market-price comparison remains intentionally deferred.
-2. **Quest / location finder** — for both the main scenario and side/collection quests.
-   - Location/coordinate lookup (quest givers, NPCs, gathering nodes), with search and an optional interactive map — this is static world data, same category as what fan wikis already show. Map graphics themselves are Square Enix assets — common practice in the fan-tool scene, but worth a quick look as a copyright (not ToS) consideration before release.
-   - "Where am I in the story" is only loosely inferable (via achievements); the precise answer is player-specific and needs manual input.
-3. **Raid/duty preparation** — chosen as a focus area, but not yet scoped in detail (mechanics notes? timers? party/static coordination? loot planning?). Not a blocker for starting with Crafting & Gathering; to be scoped before its own build iteration.
-4. **Daily/weekly tasks** — starting with duty roulettes and beast tribe dailies; retainer ventures and weekly raid lockouts follow later, with the eventual goal of covering all recurring task types. Task completion status is player-specific and must be tracked by the app itself (manual confirmation or a self-managed timer), since it isn't exposed anywhere publicly.
-
-### Feature automation overview
-
-Every feature splits along the same line: data that's automatically available (static/public) versus data that stays manual (player-specific), or a combination of both.
-
-| Feature | Automation |
-|---|---|
-| Crafting-tree resolver (total materials, incl. intermediate crafts) | Automatic (recipe/item data); no inventory diff |
-| Armor/weapon & housing comparison (display only, no scoring) | Combination (stats/prices automatic where available, comparison manual) |
-| Gathering routes & spawn timers | Automatic (node locations are static data) |
-| Cross-character/job goal tracking | Combination (Lodestone baseline automatic, rest manual) |
-| Location/NPC database, search, interactive map | Automatic |
-| "Where am I in the story" | Combination (achievement approximation automatic, correction manual) |
-| Raid/duty mechanics & guide info | Likely automatic (community reference data) |
-| Own prep status for raid/duty | Likely manual |
-| Duty roulettes / resets | Manual (only the reset time itself is automatically known) |
-| Beast tribes / tribal quests | Manual |
-| Retainer ventures | Manual (optional automatic timer once a start time is entered) |
-| Weekly raid lockouts | Manual |
-| Character builder / gear planning | Combination (gear stats automatic, BiS target manual) |
-| Event tracker | Automatic (official announcements) |
-| Patch notes overview | Automatic (official patch notes) |
-| Achievement / title hunting list | Automatic (public via Lodestone) |
-| Mount/minion collection checklist | Automatic (public via Lodestone) |
-| Desynthesis / collectible tracker | Manual (inventory isn't public) |
-| Relic weapon progress | Manual |
-| Wondrous Tails helper | Manual input (own numbers/duties), odds calculation automatic |
-| Hunt-mark tracker | Combination (spawn info often community-shared, "done" manual) |
-| Currency cap warnings | Manual |
-| Housing planner | Manual |
-| Gold Saucer tools (Triple Triad, MGP, Chocobo racing) | Mostly manual; track/card info automatic |
-| Travel / teleport optimization | Automatic (aetheryte data is static) |
-| Group/static coordination | Manual |
-| Server status display | Automatic (official status page) |
-| Multi-character dashboard | Combination |
-| Deep dungeon / field operations tracker | Manual |
-
-### Backlog (not yet prioritized or detailed)
-
-Character builder / gear planning, event tracker, patch notes overview, desynthesis/collectible tracker, achievement & title hunting, mount/minion collection checklist, relic weapon progress, Wondrous Tails helper, hunt-mark tracker, currency cap warnings, housing planner, Gold Saucer tools (Triple Triad, MGP, Chocobo racing), travel/teleport optimization, group/static coordination, server status display, multi-character dashboard, deep dungeon / field operations tracker.
-
-These will be pulled into the main roadmap and prioritized once there's a selection to commit to; see the automation table above for how each one splits into automatic vs. manual data.
+In short: **M001** builds the foundation (project setup, reusable design library) and the crafting-tree MVP. **M002** tackles the three biggest pain points — comparisons, "where / from whom", and one overview of everything still open — plus the overlay foundation and Comfort & Focus. **M003** adds more automation, mobile, raid/duty prep and the public release.
 
 ## Data sources
 
@@ -121,34 +83,49 @@ Backend and frontend used to be split across a C#/TypeScript boundary; once it b
 - **API design principle: UI-agnostic resources.** The API doesn't know or care how the UI composes a view. Concretely: open items across features (quest objectives, crafting goals, dailies/weeklies) are exposed through one generic resource (e.g. a `type`/`feature`-tagged "open items" endpoint), not through per-screen endpoints. Whether the UI shows everything in one combined overview or as separate per-feature lists is a presentation-layer decision made independently on top of the same data — it never has to be designed into the API shape.
 
 **Frontend**
-- Desktop + overlay: React/TypeScript via Tauri — reuses existing deep React/TS experience rather than adopting an unfamiliar native UI stack; Tauri provides the native window features the overlay needs (transparent, always-on-top, click-through).
-- Android: React Native/TypeScript.
-- Nx monorepo for all three client apps plus shared packages: domain types/DTOs (`packages/types`, imported directly by every client and the API — no separate codegen step) and pure business logic with no UI dependency.
+- **One UI codebase for all three clients:** React + Vite + TypeScript everywhere; only the outer shell differs. Reuses existing deep React/TS experience rather than adopting an unfamiliar native UI stack.
+- Desktop: Tauri 2 app (`apps/desktop`).
+- Overlay: a **second window of the same Tauri app**, not a separate app — Tauri provides the native window features the overlay needs (transparent, always-on-top, click-through). One install and one app process — but each window is its own webview with its own JavaScript memory, so the windows do **not** share runtime state automatically (see "Client state & window sync" below).
+- Mobile: an installable web app (PWA, `apps/web`) instead of React Native, so it reuses the same components and design. Needs HTTPS on the self-hosted instance. If a native capability is ever needed that a PWA can't provide, the same web app can be wrapped with Tauri 2 Android.
+- Nx monorepo for the client apps and the API, plus shared packages: `packages/shared` (DTOs, Zod schemas, shared error format and pure business logic with no UI dependency — imported directly by every client and the API, no separate codegen step) and `packages/ui` (components, styling, themes).
+- Full tool list with rationale: [`tech-stack.md`](./tech-stack.md).
 - **No local database on any client** — no SQLite, no offline cache that survives a restart. All three clients are thin: there is no second persistent copy of anything outside the API/database. Desktop and Overlay (same machine) and Mobile (a different device) all talk to the same backend the same way, just over `localhost`/LAN instead of further away.
 - This is strictly about *persistence*, not about runtime memory. Holding fetched data in memory while the app is running — React state, an in-memory cache for the current session so the same reference data isn't re-fetched on every render or re-requested every second for something like a gathering-node timer — is normal and expected in any client. The rule is just that nothing gets written to disk or treated as a second source of truth; on the next app start, the client asks the API again.
+- **Multi-language from the start, English first.** UI text comes from translation files (i18next), game data is requested per language, and the chosen language is a user setting. See [ADR-0016](./adr/0016-i18n-ready-english-first.md) and [`tech-stack.md`](./tech-stack.md) → Internationalization.
+- **User settings live in the API, too.** Theme, overlay position and similar preferences are stored server-side like any other user data — no `localStorage` exception. Side effect: settings follow the user to every device, including mobile.
+
+**Client state & window sync**
+- **Server state** (anything that comes from the API) is handled by TanStack Query only. It's the in-memory cache for API data.
+- **Client state** (pure UI state: selected character, open panels, filters, overlay visibility) goes into Zustand once a feature actually needs it. Rule: **API data is never copied into a Zustand store** — otherwise there are two sources for the same data.
+- **No persistence middleware** (e.g. Zustand `persist`): it would write to disk and break the no-persistence rule. Anything worth keeping is a setting and goes to the API.
+- **Desktop ↔ overlay sync** via Tauri events: after a change, one window emits an event and the other invalidates/refetches its TanStack Query data; the few pieces of UI state that both windows need are passed along the same way.
+
 - DTOs are shared, not forked per client — a mobile-specific aggregated endpoint or a slimmer overlay payload gets added only if a measured, real need shows up, rather than designing three parallel shapes up front.
 
-**Consequence for build order:** since there's no client-side persistence, the backend is required from day one — even for Desktop + Overlay alone, with no Android in the picture yet. Running it is still cheap (one `docker compose up` on the same PC), but it's no longer something to defer until the Android phase; it gets built alongside the first Crafting & Gathering slice, not after it.
+**Consequence for build order:** since there's no client-side persistence, the backend is required from day one — even for Desktop + Overlay alone, with no mobile client in the picture yet. Running it is still cheap (one `docker compose up` on the same PC), but it's no longer something to defer until the mobile phase; it gets built alongside the first Crafting & Gathering slice, not after it.
 
-**Overlay risk:** resource footprint of a Tauri/WebView overlay running next to a demanding game needs validating early (technical spike), and overlay behavior on Linux (X11/Wayland, often via Wine/Proton since that's how most Linux players run FFXIV) is a bigger unknown than on Windows.
+**Overlay risk:** resource footprint of a Tauri/WebView overlay running next to a demanding game needs validating early (technical spike). An overlay window can only be drawn over the game when FFXIV runs in borderless windowed mode, not exclusive fullscreen — true for any overlay technology. Overlay behavior on Linux (X11/Wayland, often via Wine/Proton since that's how most Linux players run FFXIV) is a bigger unknown than on Windows.
 
 ### Service diagram
 
 ```mermaid
 flowchart TD
-    mobile["mobile"] -----> api["api"]
+    mobile["mobile (PWA)"] -----> api["api"]
     api -----> xivapi["xivapi"]
     api -----> lodestone["lodestone"]
-    desktop["desktop"] -----> api
-    overlay["overlay"] -----> api
+    desktop["desktop (Tauri)"] -----> api
+    overlay["overlay (Tauri window)"] -----> api
     api -----> postgres["postgresSqlDB"]
     mobile -----> shared["shared-lib"]
     api -----> shared
     desktop -----> shared
     overlay -----> shared
+    mobile -----> ui["ui-lib"]
+    desktop -----> ui
+    overlay -----> ui
 ```
 
-The minimal version: three thin clients (desktop, overlay, mobile), one API that is the single source of truth (holds, fetches and serves everything — no client keeps its own copy of anything), one database, one shared-lib package (= `packages/types`: shared DTOs and pure domain logic) imported by all four. The API talks to XIVAPI and Lodestone today; further upstream systems (e.g. Universalis for market prices) would be added the same way, as another node the API alone calls — never a client directly. The FFXIV game client itself has no connection anywhere in this diagram, by design (see ToS compliance above).
+The minimal version: three thin clients (desktop, overlay, mobile), one API that is the single source of truth (holds, fetches and serves everything — no client keeps its own copy of anything), one database, one shared-lib package (= `packages/shared`: shared DTOs, Zod schemas and pure domain logic) imported by all four, and one ui-lib package (= `packages/ui`: a reusable design library with tokens, themes, comfort settings and components, free of XIVForge domain logic) imported by the three clients. The API talks to XIVAPI and Lodestone today; further upstream systems (e.g. Universalis for market prices) would be added the same way, as another node the API alone calls — never a client directly. The FFXIV game client itself has no connection anywhere in this diagram, by design (see ToS compliance above).
 
 ## Architecture principle: shell first, not feature islands
 
@@ -156,21 +133,24 @@ Crafting & Gathering is being built as the first feature *inside* a deliberately
 
 ## Status & next steps
 
-- ✅ Requirements & pain points gathered; initial feature set and priorities agreed.
-- ✅ Tech stack decided (see Architecture above).
-- ⏳ In progress: technical planning —
-  - Scoping raid/duty preparation in more detail.
-  - Checking XIVAPI's actual coverage for crafting/gathering data and quest/NPC/node coordinates.
-  - Technical approach for the automatic Lodestone pull (scraping vs. an official interface, refresh frequency, handling private/unviewable profiles).
-  - Technical spike: Tauri overlay footprint next to FFXIV (Windows first, Linux as secondary validation, given X11/Wayland and Wine/Proton quirks).
-  - Nx workspace scaffold (desktop/overlay/mobile apps + the NestJS API, all as apps in one workspace, plus shared packages).
-  - Shared domain types/DTOs package (`packages/types`) designed first, so every client and the API build against the same shapes from day one.
-  - Docker Compose setup for the backend — needed early now (no client-side persistence to fall back on), plus a remote-access approach (e.g. VPN/Tailscale) for Android use away from home later.
-  - Interactive map: feasibility/effort and how to handle Square Enix's map graphics (copyright, not ToS).
-  - Shape of the cross-feature "open items" resource (generic type/feature-tagged data model) — designed early at the data-model level so later features can plug in without rework, even though the unified overview UI itself still waits until there's more than one feature to aggregate (shell-first principle).
-  - Manual-tracking UX patterns (checkboxes, reset logic for dailies/weeklies, quest-progress input) — worked out per feature once that feature is up next, not all at once.
-  - Pull a prioritized selection from the backlog into the main roadmap.
-- 🔜 Next up after planning: start building Crafting & Gathering on desktop.
+- ✅ Requirements & pain points gathered; feature set and priorities agreed.
+- ✅ Tech stack decided (see Architecture above and [`tech-stack.md`](./tech-stack.md)).
+- ✅ Ticket system set up: issue types, issue fields, issue forms, Kanban board with views, milestones M001–M003.
+- ✅ Roadmap created as parent issues; sub-issues created for Project Setup, Design & Component Library and the MVP.
+- 🔜 Next up: Project Setup and the XIVAPI spike (in parallel), then the design library, then the MVP.
+
+Open technical questions are tracked as tickets, not here:
+
+| Question | Ticket |
+|---|---|
+| XIVAPI coverage for crafting data, cache strategy | 🟣 Spike in the MVP package |
+| Overlay footprint next to FFXIV, borderless window, Linux | 🟣 Spike in 🧱 Overlay Foundation |
+| Lodestone pull (approach, refresh, private profiles) | 🟣 Spike in ⚒️ Cross-character & job goals |
+| Raid/duty scope | 🟣 Spike in ⚔️ Raid & duty preparation |
+| Content unlock data | 🟣 Spike in 🗺️ Content unlock finder |
+| Interactive map & map graphics (copyright) | Open question in 🗺️ Location & NPC search |
+| Shape of the generic "open items" resource | 🎯 Save goals |
+| Manual-tracking UX (checkboxes, resets) | Decided per feature when it's up next |
 
 ## Sources
 
