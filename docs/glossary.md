@@ -61,8 +61,14 @@
 |---|---|---|
 | **Crafting tree** | The recursively resolved structure of a target item: its recipe, ingredients, intermediates and their recipes, down to base materials. | `CraftingTree` |
 | **Bill of materials** | Flat list of everything needed for a target item, derived from the crafting tree. | — |
-| **Crafting order** | The sequence in which to craft: intermediates first, so every step only needs what was crafted before; then the target item. Shown as the list view of the crafting tree. | `CraftingOrder` |
-| **Totals** | The summed quantity per base material across the whole crafting tree. No diff against inventory. | `MaterialTotals` |
+| **Crafting order** | The sequence in which to craft: intermediates first, so every step only needs what was crafted before; then the target item. Part of the result shown to the player ("what to craft first"). | `CraftingOrder` |
+| **Totals** | The summed quantity per material — base materials, crystals and intermediates — across the whole crafting tree, for the chosen quantity. No diff against inventory. | `MaterialTotals` |
+| **Acquisition type** | How a material is obtained: craft, buy, gather, other (e.g. drops, exchange) or unknown. Says *how*, not *where*. | `AcquisitionType` |
+| **Sourcing preference** | How the player wants materials to be sourced: one default goal, any number of marker goals and constraints. Decides which recipe is pre-selected and (later) whether a material is crafted, bought or gathered. Stored as a setting in the API. | `SourcingPreference` |
+| **Default goal** | The one goal of the sourcing preference that decides the pre-selection, e.g. fewest crafting steps. The MVP uses a fixed default goal. Not to be confused with **Goal** (a saved target). | — |
+| **Marker goal** | An additional goal that only marks which alternative wins it (🏆) — it never changes the pre-selection. No weighting. | — |
+| **Constraint** | A rule of the sourcing preference that excludes options, e.g. "no market board". Selected in a filter field; materials show which constraint decided them. | — |
+| **Surplus** | Items left over when a recipe's yield > 1 produces more than needed (e.g. 1 Maple Syrup needed, 1 craft gives 3 → 2 surplus). Crafts are counted after summing the whole tree. | `Surplus` |
 | **Target item** | The item the player wants to craft; the root of the crafting tree. | — |
 | **Goal** | Something the player saved to work towards (e.g. a crafting target, a quest to reach). | `Goal` |
 | **Open item** | Anything still open across features (goals, dailies, weeklies). One generic, type/feature-tagged API resource. | `OpenItem` |
@@ -100,6 +106,9 @@
 |---|---|
 | **Package** | A roadmap unit: a parent issue with sub-issues, e.g. "⚒️ MVP: Crafting-tree resolver". |
 | **Sub-issue** | A ticket inside a package. Max. 🐶 M. |
+| **Job story** | A use case written as *When … I want to … so that …*. Used in [`mvp.md`](./mvp.md); IDs like J1 (use case) or F1 (error case). |
+| **Edge case** | Unusual data where nothing breaks but the app could calculate wrongly or confuse (e.g. yield > 1 in several branches). IDs like E1. MVP ones in `mvp.md`, others in [`open-points.md`](./open-points.md). |
+| **Open points** | Loose ideas and open questions without a ticket, collected in [`open-points.md`](./open-points.md). |
 | **Spike** | A time-boxed investigation of an open question. The answer may be "no". |
 | **Milestone** | Order on the roadmap: M001 🟦 Now, M002 🟪 Next, M003 ⬜ Later. No due dates. |
 | **Roadmap Area** | Which part of the roadmap a ticket belongs to (e.g. ⚒️ Crafting & Gathering, 🏗️ Foundation). |

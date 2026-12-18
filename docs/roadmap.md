@@ -63,6 +63,8 @@ Order: **Project Setup → Design & Component Library → MVP**. The XIVAPI spik
 
 💡 **Backlog:** everything else in [`features.md`](./features.md) stays there until it becomes important on its own.
 
+🆕 **Not yet placed:** ⚒️ Sourcing preference #64 (with 🟣 farm-time spike #65) — builds on the MVP in stages; see [`sourcing-preference.md`](./sourcing-preference.md).
+
 ---
 
 ## 🔄 Keeping this up to date
@@ -80,5 +82,8 @@ Order: **Project Setup → Design & Component Library → MVP**. The XIVAPI spik
 | Merge strategy: squash or merge commit? | #5 |
 | Breakpoints, CSS variable prefix | #37 |
 | Design library package name | #47 |
+| Where does the sourcing preference (#64) go on the roadmap? | here |
+
+Loose ideas and questions without a ticket: [`open-points.md`](./open-points.md).
 
 **Decided:** item names in English · design via sketches + code/Storybook (no Figma) · milestones named M001 / M002 / M003.

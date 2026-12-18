@@ -41,6 +41,7 @@ Background for the 🧠 rows: [`features.md`](./features.md), section Comfort & 
 | 🔌 Added or changed an endpoint | Swagger descriptions (contract `.meta()`) |
 | 🧭 Made an architecture or tooling decision | A new ADR in `docs/adr/` |
 | 📖 Introduced a new term | `docs/glossary.md` |
+| 💡 Had an idea or found an open question without a ticket | `docs/open-points.md` |
 
 **Short is fine.** A few bullet points count as documentation. The goal is that future-you (and Claude) can pick things up without re-researching.
 
