@@ -12,7 +12,7 @@ Work happens in bursts and energy varies a lot. Time-based routines and deadline
 
 ## ✅ Decision
 
-We use a Kanban board without sprints, WIP limits (Ready 5, In progress 2), milestones without due dates, and rituals tied to triggers (a burst starts or ends, Ready is empty, a package is finished) instead of schedules. Every ritual can be skipped. Tickets carry an Energy field.
+We use a Kanban board without sprints, WIP limits (Ready 5, In progress 3 — raised from 2 on 2026-12-17), milestones without due dates, and rituals tied to triggers (a burst starts or ends, Ready is empty, a package is finished) instead of schedules. Every ritual can be skipped. Tickets carry an Energy field.
 
 ## ⚖️ Options considered
 

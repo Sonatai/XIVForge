@@ -117,7 +117,7 @@ Milestones have **no due dates** on purpose.
 |---|---|---|
 | 📥 **Backlog** | Everything that comes at some point. New tickets land here automatically. | — |
 | 🎯 **Ready** | Up next. Small and chosen on purpose. | max. 5 |
-| 🔨 **In progress** | Actively being worked on. | max. 2 |
+| 🔨 **In progress** | Actively being worked on. | max. 3 |
 | ⏸️ **Parked** | Paused, with a park note. | — |
 | ✅ **Done** | Finished. Well done! | — |
 

@@ -106,5 +106,5 @@
 | **Burst** | A stretch of focused work, however long. |
 | **Park note** | Short comment on a paused ticket: 📍 where I stopped · ➡️ next step · 🧠 what I had in mind. |
 | **Trigger** | A moment that starts a mini-ritual (a burst starts/ends, Ready is empty …) — instead of a schedule. |
-| **WIP limit** | Maximum number of tickets in a column (Ready 5, In progress 2). |
+| **WIP limit** | Maximum number of tickets in a column (Ready 5, In progress 3). |
 | **Definition of Done (DoD)** | The general rules every ticket meets ([`definition-of-done.md`](./definition-of-done.md)) plus the ticket's own checklist. |
