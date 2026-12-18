@@ -152,6 +152,8 @@ Open technical questions are tracked as tickets, not here:
 | Shape of the generic "open items" resource | 🎯 Save goals |
 | Manual-tracking UX (checkboxes, resets) | Decided per feature when it's up next |
 
+Loose ideas and open questions that don't have a ticket yet are parked in [`open-points.md`](./open-points.md).
+
 ## Sources
 
 - [FINAL FANTASY XIV User Agreement](https://support.na.square-enix.com/rule.php?id=5382&la=1&tag=users_en)

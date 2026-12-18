@@ -15,6 +15,7 @@ XIVForge is a companion app for Final Fantasy XIV that takes planning overhead o
 | How work is tracked | [`docs/workflow.md`](docs/workflow.md) |
 | When a ticket is done | [`docs/definition-of-done.md`](docs/definition-of-done.md) |
 | What a term means | [`docs/glossary.md`](docs/glossary.md) |
+| Ideas and open questions without a ticket | [`docs/open-points.md`](docs/open-points.md) |
 
 ## 🚫 Hard rules — never break
 
